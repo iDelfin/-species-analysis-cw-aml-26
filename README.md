@@ -1,78 +1,105 @@
-```text
-│   .gitattributes
-│   .gitignore
-│   preprocessing.py
-│   README.md
-│   requirements.txt|
+# Species Analysis
 
-├───climate
-│   │   bioclim_h3_res4.npz             # Created by preprocessing.py
-│   │   bioclim_norm_stats.npz          # Created by preprocessing.py
-│   │   future_bioclim_h3_res4.npz      # Created by preprocessing.py
-│   │   preprocessed_cells_bio.npz      # Created by preprocessing.py
-│   │   preprocessed_species_bio.npz    # Created by preprocessing.py
-│   │   preprocessed_test_bio.npz       # Created by preprocessing.py
-│   │   preprocessed_test_future.npz    # Created by preprocessing.py
-│   │
-│   ├───future_wc2.1_10m_bio
-│   │       wc2.1_10m_bioc_MPI-ESM1-2-HR_ssp245_2041-2060.tif
-│   │
-│   └───wc2.1_10m_bio
-│           wc2.1_10m_bio_1.tif
-│           wc2.1_10m_bio_10.tif
-│           wc2.1_10m_bio_11.tif
-│           wc2.1_10m_bio_12.tif
-│           wc2.1_10m_bio_13.tif
-│           wc2.1_10m_bio_14.tif
-│           wc2.1_10m_bio_15.tif
-│           wc2.1_10m_bio_16.tif
-│           wc2.1_10m_bio_17.tif
-│           wc2.1_10m_bio_18.tif
-│           wc2.1_10m_bio_19.tif
-│           wc2.1_10m_bio_2.tif
-│           wc2.1_10m_bio_3.tif
-│           wc2.1_10m_bio_4.tif
-│           wc2.1_10m_bio_5.tif
-│           wc2.1_10m_bio_6.tif
-│           wc2.1_10m_bio_7.tif
-│           wc2.1_10m_bio_8.tif
-│           wc2.1_10m_bio_9.tif
-│           wc2.1_10m_elev.tif
-│
-├───report
-│   │   lineno.sty
-│   │   nicefrac.sty
-│   │   nips_2016.sty
-│   │   refs.bib
-│   │   template.tex
-│   │
-│   ├───Data Exploration Graphs
-│   │       distribution_of_observations.png
-│   │       observation_species_count_bar_chart.pdf
-│   │
-│   └───images
-│           auc_predict_species.png
-│           bio_app.png
-│           coord_app.png
-│           cror_turt_map_heatmap.png
-│           current.pdf
-│           future.pdf
-│           Gantt_CW_AML.png
-│           learningcurve_acc.png
-│           learningcurve_auc.png
-│           learningcurve_bce.png
-│           learningcurve_map.png
-│           output_features.png
-│           per_class_map_heatmap.png
-│           per_class_map_relchange.png
-│
-└───species
-        preprocessed_cells.npz          # Created by preprocessing.py
-        preprocessed_cells_test.npz     # Created by preprocessing.py
-        preprocessed_species.npz        # Created by preprocessing.py
-        preprocessed_species_test.npz   # Created by preprocessing.py
-        species_taxonomy.csv            # Created by preprocessing.py
-        species_test.npz
-        species_train.npz
-        species_train_extra.npz
-        
+We compare a Random Forest, a single species MLP, a multi species MLP and seed ensembles of the MLPs, each trained on three input sets:
+
+| Input set | Features |
+|---|---|
+| Location | 4 (sin/cos of latitude and longitude) |
+| Climate | 8 (WorldClim BIOs and elevation) |
+| Location + Climate | 12 |
+
+Models are evaluated against IUCN ranges on the land test points, and the single species ensemble model is applied to the 2041-2060 SSP2-4.5 (MPI-ESM1-2-HR) climate.
+
+## Setup (Create virtual env and install libraries)
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+All scripts use paths relative to the 28/ folder.
+
+## Order of Scripts
+
+### 1. Preprocessing (Requires internet connection to fetch taxonomy data from https://api.gbif.org/v1/species/match)
+
+```
+python preprocessing.py
+```
+
+saves the outputs to `species/` and `climate/`:
+
+### 2. Random Forest
+
+```
+python randomforestCoordBio.py
+```
+
+Random Forest
+
+### 3. Neural networks
+
+```
+
+```
+
+### 4. Neural networks seed ensemble (approx 5 min per script)
+
+```
+python nn_seed_ensemble_single_species_coords.py
+python nn_seed_ensemble_single_species_bio.py
+python nn_seed_ensemble_single_species_bioandcoords.py
+python nn_seed_ensemble_multi_species_coords.py
+python nn_seed_ensemble_multi_species_bio.py
+python nn_seed_ensemble_multi_species_bioandcoords.py
+python nn_seed_ensemble_future_single_species_bio.py
+python nn_seed_ensemble_future_single_species_bioandcoords.py
+```
+
+### 5. Evaluation and Figures
+
+```
+python plot_currentpred_climate_map.py # Show plot
+python plot_futurepred_climate_map.py  # Show plot
+```
+
+## Evaluation
+
+All models are tested on the same land test points.
+
+## Folder structure
+
+```text
+28
+├── nn_seed_ensemble_single_species_coords.py
+├── nn_seed_ensemble_single_species_bio.py
+├── nn_seed_ensemble_single_species_bioandcoords.py
+├── nn_seed_ensemble_multi_species_coords.py
+├── nn_seed_ensemble_multi_species_bio.py
+├── nn_seed_ensemble_multi_species_bioandcoords.py
+├── nn_seed_ensemble_future_single_species_bio.py
+├── nn_seed_ensemble_future_single_species_bioandcoords.py
+├── preprocessing.py            # all preprocessing (step 1)
+├── randomforestCoordBio.py     # Random Forest, location + climate (step 2)
+├── requirements.txt
+├── climate/
+│   ├── wc2.1_10m_bio/          # WorldClim 2.1, 10 min and elevation
+│   ├── future_wc2.1_10m_bio/   # WorldClim CMIP6 MPI-ESM1-2-HR SSP2-4.5, 2041-2060
+│   └── *.npz                   # created by preprocessing.py
+├── species/
+│   ├── species_train.npz       # provided training data
+│   ├── species_train_extra.npz # provided extra data (used for taxonomy names)
+│   ├── species_test.npz        # provided test data
+│   └── preprocessed_*.npz      # created by preprocessing.py
+│   └── species_taxonomy.csv    # created by preprocessing.py
+├── ensemble_results/           # created by nn_seed_ensemble scripts
+├── future_ensemble_results/    # created by nn_seed_ensemble_future scripts
+└── report/                     # LaTeX source for the report
+```
+
+## Data sources
+
+- iNaturalist training data and IUCN test ranges provided
+- WorldClim 2.1: historical bioclimatic variables and CMIP6 future projections https://worldclim.org/
+- GBIF Backbone Taxonomy: taxonomic class of each species https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
