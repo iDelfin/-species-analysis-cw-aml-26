@@ -233,11 +233,11 @@ for name, model in model_dict.items():
         probs_dict[name] = single_species_predict_test(model, X_test)
         pres_abs_dict[name] = presence_absence_single_test(model, X_test, thresholds)
 
-np.savez('neural_network_test_probs.npz', **probs_dict)
-np.savez('neural_network_test_pres_abs.npz', **pres_abs_dict)
+np.savez('NN_results/neural_network_test_probs.npz', **probs_dict)
+np.savez('NN_results/neural_network_test_pres_abs.npz', **pres_abs_dict)
 
-loaded_probs_dict = dict(np.load('neural_network_test_probs.npz'))
-loaded_pres_abs_dict = dict(np.load('neural_network_test_pres_abs.npz'))
+loaded_probs_dict = dict(np.load('NN_results/neural_network_test_probs.npz'))
+loaded_pres_abs_dict = dict(np.load('NN_results/neural_network_test_pres_abs.npz'))
 
 print(probs_dict.keys())
 
@@ -293,13 +293,11 @@ for name, probs in loaded_probs_dict.items():
 df_macro_metrics = pd.DataFrame(macro_rows)
 df_per_class_metrics = pd.DataFrame(class_rows)
 
-df_macro_metrics.to_csv('model_macro_metrics.csv', index=False)
-df_per_class_metrics.to_csv('model_per_class_metrics.csv', index=False)
+df_macro_metrics.to_csv('NN_results/model_macro_metrics.csv', index=False)
+df_per_class_metrics.to_csv('NN_results/model_per_class_metrics.csv', index=False)
 
-df_macro_metrics = pd.read_csv('model_macro_metrics.csv').round(decimals=3)
-df_per_class_metrics = pd.read_csv('model_per_class_metrics.csv').round(decimals=3)
-
-df_per_class_metrics
+df_macro_metrics = pd.read_csv('NN_results/model_macro_metrics.csv').round(decimals=3)
+df_per_class_metrics = pd.read_csv('NN_results/model_per_class_metrics.csv').round(decimals=3)
 
 def get_taxon_id(species_id, taxons=taxons):
     taxon_id = int(taxons[species_id])

@@ -236,3 +236,8 @@ species/preprocessed_cells.npz
 species/preprocessed_species_test.npz
 species/preprocessed_species.npz
 species/species_taxonomy.csv
+
+# NN files
+NN_results/*.npz
+NN_results/*.pt
+NN_results/*.csv

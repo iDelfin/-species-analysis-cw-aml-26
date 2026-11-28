@@ -25,7 +25,7 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 SEED = 0
 INPUT_COLS = ["sin_lon", "cos_lon", "sin_lat", "cos_lat"]
 NUM_INPUTS = len(INPUT_COLS)
-NUM_EPOCHS = 5 # Final trained = 21
+NUM_EPOCHS = 21 # Final trained = 21
 LEARNING_RATE = 5e-3
 CRITERION = nn.BCEWithLogitsLoss()
 BATCH_SIZE = 512

@@ -41,7 +41,12 @@ Random Forest
 ### 3. Neural networks
 
 ```
-
+python neural_network_multi_species_bio.py
+python neural_network_multi_species_bioandcoords.py
+python neural_network_multi_species_coords.py
+python neural_network_single_species_bio.py
+python neural_network_single_species_bioandcoords.py
+python neural_network_single_species_coords.py
 ```
 
 ### 4. Neural networks seed ensemble (approx 5 min per script)
@@ -62,26 +67,29 @@ python nn_seed_ensemble_future_single_species_bioandcoords.py
 ```
 python plot_currentpred_climate_map.py # Show plot
 python plot_futurepred_climate_map.py  # Show plot
+python stats_and_plots.py # Show stats and plots for NN
 ```
-
-## Evaluation
-
-All models are tested on the same land test points.
 
 ## Folder structure
 
 ```text
 28
-├── nn_seed_ensemble_single_species_coords.py
-├── nn_seed_ensemble_single_species_bio.py
-├── nn_seed_ensemble_single_species_bioandcoords.py
+├── neural_network_multi_species_bio.py
+├── neural_network_multi_species_bioandcoords.py
+├── neural_network_multi_species_coords.py
+├── neural_network_single_species_bio.py
+├── neural_network_single_species_bioandcoords.py
+├── neural_network_single_species_coords.py
+├── nn_seed_ensemble_future_single_species_bio.py
+├── nn_seed_ensemble_future_single_species_bioandcoords.py
 ├── nn_seed_ensemble_multi_species_coords.py
 ├── nn_seed_ensemble_multi_species_bio.py
 ├── nn_seed_ensemble_multi_species_bioandcoords.py
-├── nn_seed_ensemble_future_single_species_bio.py
-├── nn_seed_ensemble_future_single_species_bioandcoords.py
-├── preprocessing.py            # all preprocessing (step 1)
-├── randomforestCoordBio.py     # Random Forest, location + climate (step 2)
+├── nn_seed_ensemble_single_species_coords.py
+├── nn_seed_ensemble_single_species_bio.py
+├── nn_seed_ensemble_single_species_bioandcoords.py
+├── preprocessing.py            # all preprocessing
+├── randomforestCoordBio.py     # Random Forest
 ├── requirements.txt
 ├── climate/
 │   ├── wc2.1_10m_bio/          # WorldClim 2.1, 10 min and elevation
