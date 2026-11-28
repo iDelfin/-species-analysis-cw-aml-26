@@ -518,12 +518,14 @@ train_df_bio = train_df_bio[clean_bio]
 
 X_train_bio = train_df_bio[cols + env_cols].values
 y_train_bio = y_train[clean_bio]
+X_train_bio_only = train_df_bio[env_cols].values
+y_train_bio_only = y_train[clean_bio]
 absent_train_bio = absent_train[clean_bio]
 
 # Save
-np.savez('climate/preprocessed_cells_bio.npz', X_train=X_train_bio, y_train=y_train_bio, absent_train=absent_train_bio)
+np.savez('climate/preprocessed_cells_bio.npz', X_train=X_train_bio, X_train_bio_only=X_train_bio_only, y_train=y_train_bio, absent_train=absent_train_bio)
 print('X_train_bio-', X_train_bio.shape, ', y_train_bio-', y_train_bio.shape)
-
+print('X_train_bio_only-', X_train_bio_only.shape, ', y_train_bio_only-', y_train_bio_only.shape)
 
 
 """worldclim_species.py"""
@@ -622,11 +624,13 @@ clean_test = test_df_bio[env_cols].notna().all(axis=1).values
 test_df_bio = test_df_bio[clean_test]
 
 X_test_bio = test_df_bio[cols + env_cols].values
+X_test_bio_only = test_df_bio[env_cols].values
+X_test_coords = test_df_bio[cols ].values
 y_test_bio = y_test[clean_test]
 cell_test_bio = cell_test[clean_test]
 
 # Save
-np.savez('climate/preprocessed_test_bio.npz', X_test=X_test_bio, y_test=y_test_bio, cell_test=cell_test_bio)
+np.savez('climate/preprocessed_test_bio.npz', X_test=X_test_bio, y_test=y_test_bio, cell_test=cell_test_bio, X_test_bio_only=X_test_bio_only, X_test_coords=X_test_coords)
 print('X_test_bio-', X_test_bio.shape, ', y_test_bio-', y_test_bio.shape)
 
 
