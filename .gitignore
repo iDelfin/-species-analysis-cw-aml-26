@@ -222,3 +222,17 @@ __marimo__/
 # Ensemble files
 ensemble_results/
 future_ensemble_results/
+
+# Add preprocessed data files to .gitignore
+climate/bioclim_h3_res4.npz
+climate/bioclim_norm_stats.npz
+climate/future_bioclim_h3_res4.npz
+climate/preprocessed_cells_bio.npz
+climate/preprocessed_species_bio.npz
+climate/preprocessed_test_bio.npz
+climate/preprocessed_test_future.npz
+species/preprocessed_cells_test.npz
+species/preprocessed_cells.npz
+species/preprocessed_species_test.npz
+species/preprocessed_species.npz
+species/species_taxonomy.csv
