@@ -68,12 +68,15 @@ python nn_seed_ensemble_future_single_species_bioandcoords.py
 python plot_currentpred_climate_map.py # Show plot
 python plot_futurepred_climate_map.py  # Show plot
 python stats_and_plots.py # Show stats and plots for NN
+python plot_species_dist.py # Save dist of observation of species figure
 ```
 
 ## Folder structure
 
 ```text
 28
+├── .gitattributes
+├── .gitignore
 ├── neural_network_multi_species_bio.py
 ├── neural_network_multi_species_bioandcoords.py
 ├── neural_network_multi_species_coords.py
@@ -88,9 +91,14 @@ python stats_and_plots.py # Show stats and plots for NN
 ├── nn_seed_ensemble_single_species_coords.py
 ├── nn_seed_ensemble_single_species_bio.py
 ├── nn_seed_ensemble_single_species_bioandcoords.py
+├── plot_currentpred_climate_map.py
+├── plot_futurepred_climate_map.py
+├── plot_species_dist.py
 ├── preprocessing.py            # all preprocessing
 ├── randomforestCoordBio.py     # Random Forest
+├── README.md
 ├── requirements.txt
+├── stats_and_plots.py
 ├── climate/
 │   ├── wc2.1_10m_bio/          # WorldClim 2.1, 10 min and elevation
 │   ├── future_wc2.1_10m_bio/   # WorldClim CMIP6 MPI-ESM1-2-HR SSP2-4.5, 2041-2060
@@ -103,6 +111,7 @@ python stats_and_plots.py # Show stats and plots for NN
 │   └── species_taxonomy.csv    # created by preprocessing.py
 ├── ensemble_results/           # created by nn_seed_ensemble scripts
 ├── future_ensemble_results/    # created by nn_seed_ensemble_future scripts
+├── NN_results/                 # results for NN scripts are saved here
 └── report/                     # LaTeX source for the report
 ```
 
