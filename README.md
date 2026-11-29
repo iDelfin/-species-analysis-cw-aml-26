@@ -33,10 +33,10 @@ saves the outputs to `species/` and `climate/`:
 ### 2. Random Forest
 
 ```
+python randomforestBio.py
+python randomforestCoord.py
 python randomforestCoordBio.py
 ```
-
-Random Forest
 
 ### 3. Neural networks
 
@@ -49,7 +49,7 @@ python neural_network_single_species_bioandcoords.py
 python neural_network_single_species_coords.py
 ```
 
-### 4. Neural networks seed ensemble (approx 5 min per script)
+### 4. Neural networks seed ensemble
 
 ```
 python nn_seed_ensemble_single_species_coords.py
