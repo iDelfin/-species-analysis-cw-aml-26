@@ -54,7 +54,7 @@ rfc = RandomForestClassifier(criterion="entropy", random_state=SEED)
 rfc = rfc.fit(train_set.drop("present",axis=1), train_set["present"])
 
 # Calculating relevant results of model
-pred_pp = rfc.predict(valid_set.drop(["present", "cell"],axis=1))
+pred_pp = rfc.predict(valid_set.drop("present",axis=1))
 prob_pred_sp = rfc.predict_proba(train_set.drop("present", axis=1))
 prob_val = rfc.predict_proba(valid_set.drop("present", axis=1))
 aps = average_precision_score(train_set["present"], prob_pred_sp[:, 1])
@@ -110,9 +110,10 @@ plt.show()
 # ======== Test ========
 
 species_ids = train_set["id"].unique()
-species_ids = np.sort(species_ids, descending=False)
-X_test_bio = np.load('preprocessed_test_bio.npz') 
-y_test_bio = np.load('preprocessed_test_bio.npz')["y_test"]
+species_ids = np.sort(species_ids)[::1]
+test_data = np.load('climate/preprocessed_test_bio.npz')
+X_test_bio = test_data['X_test_bio_only']
+y_test_bio = test_data['y_test']
 y_test_bio = y_test_bio*1
 
 ap = {}

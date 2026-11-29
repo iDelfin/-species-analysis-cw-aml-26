@@ -111,7 +111,7 @@ plt.show()
 # ======== Test ========
 
 species_ids = train_set["id"].unique()
-species_ids = np.sort(species_ids, descending=False)
+species_ids = np.sort(species_ids)[::1]
 test_data = np.load('climate/preprocessed_test_bio.npz')
 X_test_bio_coords = test_data['X_test']
 y_test_bio = test_data['y_test']

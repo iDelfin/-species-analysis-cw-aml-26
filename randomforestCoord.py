@@ -29,13 +29,12 @@ def progressBar(part, total, length=50, sub_title=""):
     return bar
 
 # Prepricess Usage for models
-preprocessed = np.load('species/preprocessed_cells.npz')
+preprocessed = np.load('species/preprocessed_species.npz')
 cols = ['sin_lon', 'cos_lon', 'sin_lat', 'cos_lat']
 train_df = pd.DataFrame(preprocessed['X_train'], columns=cols)
-train_df['cell'] = preprocessed['cell_train']
-train_df['n_species'] = preprocessed['n_species']
-train_df['sightings'] = preprocessed['n_sightings']
-train_df['species'] = [np.flatnonzero(row) for row in preprocessed['y_train']] # list view
+#train_df['cell'] = preprocessed['cell_train']
+train_df['present'] = preprocessed['y_train']
+train_df['species'] = preprocessed['species_train']
 
 X = preprocessed['X_train']
 y = preprocessed['y_train']
@@ -89,7 +88,7 @@ tss = sensitivity + specificity - 1.0
 print(tss)
 
 # roc_auc ploting
-prob_pred_sp_all = rfc.predict_proba(valid_set.drop(["present", "cell"], axis=1))[:, 1]
+prob_pred_sp_all = rfc.predict_proba(valid_set.drop("present", axis=1))[:, 1]
 roc_auc = roc_auc_score(valid_set["present"], prob_pred_sp_all)
 fpr, tpr, _ = roc_curve(valid_set["present"], prob_pred_sp_all)
 
@@ -108,8 +107,8 @@ plt.show()
 
 # ======== Test ========
 
-species_ids = train_set["id"].unique()
-species_ids = np.sort(species_ids, descending=False)
+species_ids = train_set["species"].unique()
+species_ids = np.sort(species_ids)[::1]
 test_data = np.load('climate/preprocessed_test_bio.npz')
 X_test_coords = test_data['X_test_coords']
 y_test_bio = test_data['y_test']
