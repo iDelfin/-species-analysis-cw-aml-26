@@ -95,6 +95,8 @@ python plot_species_dist.py # Save dist of observation of species figure
 ├── plot_futurepred_climate_map.py
 ├── plot_species_dist.py
 ├── preprocessing.py            # all preprocessing
+├── randomforestBio.py          # Random Forest
+├── randomforestCoord.py        # Random Forest
 ├── randomforestCoordBio.py     # Random Forest
 ├── README.md
 ├── requirements.txt
