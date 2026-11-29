@@ -29,9 +29,12 @@ def progressBar(part, total, length=50, sub_title=""):
     return bar
 
 # Read bio data (TODO)
-preprocessed_species = np.load('preprocessed_species_bio.npz')
+preprocessed_species = np.load('climate/preprocessed_cells_bio.np')
 # Make the train df from the preprocessed species data
-species_df_bio = pd.DataFrame(preprocessed_species['X_train'], columns=cols)
+species_df_bio = preprocessed_species['X_train']
+y_new = preprocessed_species['y_train'].astype(np.float32)
+y_nan_new = y_new.copy()
+y_nan_new[(y_nan_new == 0) & ~preprocessed_species['absent_train']] = np.nan
 
 #Train validation split
 
