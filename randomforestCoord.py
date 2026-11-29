@@ -28,11 +28,17 @@ def progressBar(part, total, length=50, sub_title=""):
     bar = f"{sub_title}\n[{'#'* completed}{'-'*missing}]{frac:.2%}"
     return bar
 
-# Read bio data (TODO)
-train_df = np.load('preprocessed_species.npz')
-# Make the train df from the preprocessed species data
+# Prepricess Usage for models
+preprocessed = np.load('species/preprocessed_cells.npz')
 cols = ['sin_lon', 'cos_lon', 'sin_lat', 'cos_lat']
-species_df_bio = pd.DataFrame(train_df['X_train'], columns=cols)
+train_df = pd.DataFrame(preprocessed['X_train'], columns=cols)
+train_df['cell'] = preprocessed['cell_train']
+train_df['n_species'] = preprocessed['n_species']
+train_df['sightings'] = preprocessed['n_sightings']
+train_df['species'] = [np.flatnonzero(row) for row in preprocessed['y_train']] # list view
+
+X = preprocessed['X_train']
+y = preprocessed['y_train']
 
 #Train validation split
 
@@ -104,8 +110,9 @@ plt.show()
 
 species_ids = train_set["id"].unique()
 species_ids = np.sort(species_ids, descending=False)
-X_test_coords = np.load('preprocessed_test_coords.npz') 
-y_test_bio = np.load('preprocessed_test_bio_coords.npz')["y_test"]
+test_data = np.load('climate/preprocessed_test_bio.npz')
+X_test_coords = test_data['X_test_coords']
+y_test_bio = test_data['y_test']
 y_test_bio = y_test_bio*1
 
 ap = {}

@@ -28,13 +28,19 @@ def progressBar(part, total, length=50, sub_title=""):
     bar = f"{sub_title}\n[{'#'* completed}{'-'*missing}]{frac:.2%}"
     return bar
 
-# Read bio data (TODO)
-preprocessed_species = np.load('climate/preprocessed_cells_bio.np')
-# Make the train df from the preprocessed species data
-species_df_bio = preprocessed_species['X_train']
-y_new = preprocessed_species['y_train'].astype(np.float32)
-y_nan_new = y_new.copy()
-y_nan_new[(y_nan_new == 0) & ~preprocessed_species['absent_train']] = np.nan
+#Train validation split
+bio = np.load('climate/preprocessed_species_bio.npz')
+coord_cols = ['sin_lon', 'cos_lon', 'sin_lat', 'cos_lat']
+env_cols = bio['env_names'].tolist()
+
+species_df_bio = pd.DataFrame(bio['X_train'], columns=coord_cols + env_cols)
+species_df_bio['id'] = bio['id']
+species_df_bio['present'] = bio['y_train']
+species_df_bio['species'] = bio['species_train']
+species_df_bio['class_id'] = bio['class_id']
+species_df_bio['n_sightings'] = bio['n_sightings']
+species_df_bio['cell'] = bio['cell_train']
+#Stratify by species and present
 
 #Train validation split
 
@@ -106,9 +112,9 @@ plt.show()
 
 species_ids = train_set["id"].unique()
 species_ids = np.sort(species_ids, descending=False)
-X_test_bio_coords = np.load('preprocessed_test_bio_coords.npz') 
-y_test_bio = np.load('preprocessed_test_bio_coords.npz')["y_test"]
-y_test_bio = y_test_bio*1
+test_data = np.load('climate/preprocessed_test_bio.npz')
+X_test_bio_coords = test_data['X_test']
+y_test_bio = test_data['y_test']
 
 ap = {}
 au = {}
@@ -137,8 +143,3 @@ auc = np.mean(list(au.values()))
 tss = np.mean(list(sen.values())) + np.mean(list(spe.values())) - 1.0
 print(f"{'='*30}\nmAP: {mAP}\nauc: {auc}\ntss: {tss}")
 #mean_tpr[0], mean_tpr[-1] = 0, 1
-
-mAP = np.mean(list(ap.values()))
-auc = np.mean(list(au.values()))
-tss = np.mean(list(sen.values())) + np.mean(list(spe.values())) - 1.0
-print(f"{'='*30}\nmAP: {mAP}\nauc: {auc}\ntss: {tss}")
