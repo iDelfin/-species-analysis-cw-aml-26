@@ -105,6 +105,7 @@ species_ids = train_set["id"].unique()
 species_ids = np.sort(species_ids, descending=False)
 X_test_bio_coords = np.load('preprocessed_test_bio_coords.npz') 
 y_test_bio = np.load('preprocessed_test_bio_coords.npz')["y_test"]
+y_test_bio = y_test_bio*1
 
 ap = {}
 au = {}
